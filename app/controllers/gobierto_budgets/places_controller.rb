@@ -20,6 +20,8 @@ module GobiertoBudgets
         redirect_to location_path(current_organization.combined_slug, SearchEngineConfiguration::Year.last) and return
       end
       load_budget_lines(allow_year_fallback: true, start_year: @year)
+      # Redirected to an earlier year, because there is no data for this one
+      return if performed?
 
       if featured_budget_line?
         @amount_per_inhabitant_summary = budget_per_inhabitant_summary(default_budget_line_params)

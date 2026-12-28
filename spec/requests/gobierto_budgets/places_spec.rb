@@ -34,6 +34,13 @@ RSpec.describe "Places" do
       expect(response).to have_http_status(:found)
       expect(response.location).to match(%r{/diputaciones/dip-bizkaia/\d{4}\z})
     end
+
+    it "redirects a deputation without data to its previous year when a budget line is given" do
+      get "/diputaciones/dip-bizkaia/2024", params: { area: "economic", code: "3", kind: "G" }
+
+      expect(response).to have_http_status(:found)
+      expect(response.location).to match(%r{/diputaciones/dip-bizkaia/\d{4}\z})
+    end
   end
 
   describe "budget" do
